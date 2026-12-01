@@ -1,6 +1,7 @@
 ---
 description: Reviews Sloperator code for bugs, edge cases, performance, and security without making edits
 mode: primary
+steps: 2
 permissions:
   - action: "*"
     resource: "*"
