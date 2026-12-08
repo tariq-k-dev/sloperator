@@ -59,6 +59,36 @@ def test_loadbearing_is_a_keyword():
     ]
 
 
+@pytest.mark.parametrize(
+    ("source", "line"),
+    [
+        ("— a comment\n@", 2),
+        ("— a comment\n— another\n@", 3),
+        ("— a comment\n\n@", 3),
+        ("— a comment\n\n— another\n\n\n@", 6),
+    ],
+)
+def test_comments_and_blank_lines_increment_line_numbers(source: str, line: int):
+    with pytest.raises(LexicalError) as info:
+        tokenize(source)
+    assert info.value.line == line
+    assert info.value.message == "unexpected character '@'"
+
+
+def test_comment_does_not_consume_following_token():
+    tokens = tokenize("— a comment\nx✨")
+    assert [(t.type, t.line) for t in tokens] == [
+        (TokenType.IDENTIFIER, 2),
+        (TokenType.SPARKLES, 2),
+        (TokenType.EOF, 2),
+    ]
+
+
+def test_comment_only_source_ends_at_eof():
+    tokens = tokenize("— a comment")
+    assert [(t.type, t.line) for t in tokens] == [(TokenType.EOF, 1)]
+
+
 def test_string_may_contain_em_dash_and_opening_quote():
     assert tokenize("“x — “y”")[0].literal == "x — “y"
 
