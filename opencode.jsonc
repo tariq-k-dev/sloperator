@@ -27,23 +27,28 @@
     {
       "action": "run_slop",
       "resource": "*",
-      "effect": "allow",
+      "effect": "allow"
     },
     {
       "action": "shell",
       "resource": "*",
-      "effect": "ask",
+      "effect": "ask"
     },
     {
       "action": "shell",
       "resource": "bootdev run *",
-      "effect": "allow",
+      "effect": "allow"
     },
     {
       "action": "subagent",
       "resource": "explore",
-      "effect": "deny",
+      "effect": "deny"
     },
-  ],
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    }
+  ]
 }
 
