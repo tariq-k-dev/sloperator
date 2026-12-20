@@ -1,12 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openrouter/deepseek/deepseek-v4.1-flash-1017",
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
   "providers": {
     "openrouter": {
       "models": {
-        "deepseek/deepseek-v4.1-flash-1017": {
+        "deepseek/deepseek-v4.1-flash-1214": {
           "body": {
-            "reasoning_effort": "none",
             "temperature": 0.1
           }
         }
