@@ -22,6 +22,12 @@ uv run ruff check
 uv run ty check
 ```
 
+To run the comparison tests:
+
+```bash
+uv run pytest tests/test_comparisons.py -q
+```
+
 ## Regression tests
 
 Add a regression test in `tests/` for every bug fix and every new or changed language behavior. New `examples/*.slop` files must exit cleanly with non-empty stdout.
