@@ -31,3 +31,7 @@ uv run pytest tests/test_comparisons.py -q
 ## Regression tests
 
 Add a regression test in `tests/` for every bug fix and every new or changed language behavior. New `examples/*.slop` files must exit cleanly with non-empty stdout.
+
+## Formatting
+
+After any code changes, once all logic changes are done, run `uv run ruff format` as a final step.
